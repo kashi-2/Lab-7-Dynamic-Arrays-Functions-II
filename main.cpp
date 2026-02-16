@@ -52,3 +52,12 @@ string* reverseArray(string* arr, int size)
     return arr;
 } 
 
+void displayArray(const string* arr, int size) 
+{
+    for (int i = 0; i < size; i++)
+    {
+        cout << *(arr + i) << " ";
+    }
+
+    cout << endl;
+}
