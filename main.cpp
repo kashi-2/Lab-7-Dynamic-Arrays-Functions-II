@@ -26,6 +26,29 @@ int main()
     *(names + 3) = "Joe";
     *(names + 4) = "Junio"; 
 
+    cout << "Original array: "; 
+    displayArray(names, ARRAY_SIZE);
+
+    reverseArray(names, ARRAY_SIZE);
+    
+    cout << endl;
+    cout << "Reversed array: "; 
+    displayArray(names, ARRAY_SIZE);
+
+    delete [] names;
+    names = nullptr;
 
     return 0; 
-}
+} 
+//reverseArray that will reverse the elemnts of dynamic string array using pointer notation and is going to return pointer to the modified array
+string* reverseArray(string* arr, int size)
+{
+    for (int i = 0; i < size /2; i++)
+    {
+        string temp = *(arr + i);
+        *(arr + i) = *(arr + (size - 1 - i));
+        *(arr + (size - 1 - i)) = temp;
+    }
+    return arr;
+} 
+
